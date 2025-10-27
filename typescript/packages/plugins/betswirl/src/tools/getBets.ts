@@ -13,7 +13,7 @@ export function createGetBetsTool(walletClient: EVMWalletClient, theGraphKey?: s
             name: "betswirl_getBets",
             description:
                 "Get bets from BetSwirl. If no player is specified its listing the current connected player bets. If no game is specified its listing all games bets.",
-            parameters: z.object({
+            inputSchema: z.object({
                 bettor: hexAddress.optional().describe("The bettor address"),
                 game: z.nativeEnum(CASINO_GAME_TYPE).optional().describe("The game to get the bets for"),
             }),

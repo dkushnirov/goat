@@ -31,7 +31,7 @@ export abstract class WalletClientBase {
                 {
                     name: "get_address",
                     description: "Get the address of the wallet",
-                    parameters: z.object({}),
+                    inputSchema: z.object({}),
                 },
                 () => this.getAddress(),
             ),
@@ -39,7 +39,7 @@ export abstract class WalletClientBase {
                 {
                     name: "get_chain",
                     description: "Get the chain of the wallet",
-                    parameters: z.object({}),
+                    inputSchema: z.object({}),
                 },
                 () => this.getChain(),
             ),
@@ -48,7 +48,7 @@ export abstract class WalletClientBase {
                     name: "get_balance",
                     description:
                         "Get the balance of the wallet for the native token or a specific token by passing its address.",
-                    parameters: z.object({
+                    inputSchema: z.object({
                         address: z.string(),
                         tokenAddress: z.string().optional(),
                     }),
@@ -59,7 +59,7 @@ export abstract class WalletClientBase {
                 {
                     name: "sign_message",
                     description: "Sign a message with the wallet",
-                    parameters: z.object({ message: z.string() }),
+                    inputSchema: z.object({ message: z.string() }),
                 },
                 (parameters) => this.signMessage(parameters.message),
             ),

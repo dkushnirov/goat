@@ -58,7 +58,7 @@ export abstract class PluginBase<TWalletClient extends WalletClientBase = Wallet
                         {
                             name: tool.name,
                             description: tool.description,
-                            parameters: tool.parameters.schema,
+                            inputSchema: tool.parameters.schema,
                         },
                         (params) => {
                             const args = [];

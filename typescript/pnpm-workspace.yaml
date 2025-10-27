@@ -10,7 +10,7 @@ catalog:
     zod-to-json-schema: 3.23.5
     "@solana/spl-token": 0.4.9
     "@solana/web3.js": 1.98.4
-    ai: 4.0.3
+    ai: 5.0.8
     "@langchain/core": 0.3.6
     postchain-client: 2.0.2
     "@chromia/ft4": 2.0.2

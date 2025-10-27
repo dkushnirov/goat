@@ -2,8 +2,8 @@ import { type GetToolsParams, ToolBase, type WalletClientBase, getTools } from "
 
 import type { JSONSchemaType } from "ajv";
 import { FunctionTool } from "llamaindex";
-import type { z } from "zod";
 import { zodToJsonSchema } from "zod-to-json-schema";
+import { z } from "zod";
 
 export type GetOnChainToolsParams<TWalletClient extends WalletClientBase> = GetToolsParams<TWalletClient>;
 
@@ -22,7 +22,7 @@ export async function getOnChainTools<TWalletClient extends WalletClientBase>({
                 {
                     name: t.name,
                     description: t.description,
-                    parameters: zodToJsonSchema(t.parameters, {
+                    inputSchema: zodToJsonSchema(t.parameters, {
                         target: "jsonSchema7",
                     }) as JSONSchemaType<z.output<typeof t.parameters>>,
                 },

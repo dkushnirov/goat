@@ -18,7 +18,7 @@ export class SendZETRIXPlugin extends PluginBase<ZetrixWalletClient> {
             {
                 name: "send_ZETRIX",
                 description: "Send ZETRIX to an address.",
-                parameters: sendZETRIXParametersSchema,
+                inputSchema: sendZETRIXParametersSchema,
             },
             (parameters: z.infer<typeof sendZETRIXParametersSchema>) => sendZETRIXMethod(walletClient, parameters),
         );

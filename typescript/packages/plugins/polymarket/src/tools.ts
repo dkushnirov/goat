@@ -22,7 +22,7 @@ export function getTools(walletClient: EVMWalletClient, { credentials }: Polymar
             {
                 name: "get_polymarket_events",
                 description: "Get the events on Polymarket, including their markets, with optional filters",
-                parameters: getEventsParametersSchema,
+                inputSchema: getEventsParametersSchema,
             },
             (parameters) => getEvents(parameters),
         ),
@@ -30,7 +30,7 @@ export function getTools(walletClient: EVMWalletClient, { credentials }: Polymar
             {
                 name: "get_polymarket_market_info",
                 description: "Get the info of a specific market on Polymarket",
-                parameters: getMarketInfoParametersSchema,
+                inputSchema: getMarketInfoParametersSchema,
             },
             (parameters) => getMarketInfo(walletClient, parameters),
         ),
@@ -38,7 +38,7 @@ export function getTools(walletClient: EVMWalletClient, { credentials }: Polymar
             {
                 name: "create_order_on_polymarket",
                 description: "Create an order on Polymarket",
-                parameters: createOrderParametersSchema,
+                inputSchema: createOrderParametersSchema,
             },
             (parameters) => createOrder(walletClient, credentials, parameters),
         ),
@@ -46,7 +46,7 @@ export function getTools(walletClient: EVMWalletClient, { credentials }: Polymar
             {
                 name: "get_active_polymarket_orders",
                 description: "Get the active orders on Polymarket",
-                parameters: getOpenOrdersParametersSchema,
+                inputSchema: getOpenOrdersParametersSchema,
             },
             (parameters) => getOpenOrders(walletClient, credentials, parameters),
         ),
@@ -54,7 +54,7 @@ export function getTools(walletClient: EVMWalletClient, { credentials }: Polymar
             {
                 name: "cancel_polymarket_order",
                 description: "Cancel an order on Polymarket",
-                parameters: cancelOrderParametersSchema,
+                inputSchema: cancelOrderParametersSchema,
             },
             (parameters) => cancelOrder(walletClient, credentials, parameters),
         ),
@@ -62,7 +62,7 @@ export function getTools(walletClient: EVMWalletClient, { credentials }: Polymar
             {
                 name: "cancel_all_polymarket_orders",
                 description: "Cancel all orders on Polymarket",
-                parameters: cancelAllOrdersParametersSchema,
+                inputSchema: cancelAllOrdersParametersSchema,
             },
             (_parameters) => cancelAllOrders(walletClient, credentials),
         ),

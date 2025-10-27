@@ -1,7 +1,7 @@
 import { Tool } from "@goat-sdk/core";
 import { SolanaWalletClient } from "@goat-sdk/wallet-solana";
 import { VersionedTransaction } from "@solana/web3.js";
-import type { z } from "zod";
+import { z } from "zod";
 import {
     GetNftInfoParametersSchema,
     getBuyListingTransactionResponseSchema,

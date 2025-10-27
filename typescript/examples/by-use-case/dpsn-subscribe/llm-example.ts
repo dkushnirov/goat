@@ -8,7 +8,7 @@ import { openai } from "@ai-sdk/openai";
 import { Chain, WalletClientBase, getTools } from "@goat-sdk/core"; // Import necessary core components
 import { ToolBase } from "@goat-sdk/core";
 import { dpsnplugin } from "@goat-sdk/dpsn-plugin";
-import { generateText } from "ai";
+import { generateText, stepCountIs } from "ai";
 import * as dotenv from "dotenv";
 import { ZodType, ZodTypeDef } from "zod";
 
@@ -103,8 +103,11 @@ async function setupAndRun() {
         try {
             const { text, toolResults, toolCalls, steps } = await generateText({
                 model: openai("gpt-4o-mini"),
-                tools: toolSet, // Use the converted toolSet object
-                maxSteps: 1,
+
+                // Use the converted toolSet object
+                tools: toolSet,
+
+                stopWhen: stepCountIs(1),
                 prompt: prompt,
             });
 

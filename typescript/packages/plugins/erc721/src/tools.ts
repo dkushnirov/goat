@@ -9,7 +9,7 @@ import {
 
 import { type ToolBase, createTool } from "@goat-sdk/core";
 import type { EVMWalletClient } from "@goat-sdk/wallet-evm";
-import type { z } from "zod";
+import { z } from "zod";
 import type { ChainSpecificToken } from "./token";
 
 export function getTools(walletClient: EVMWalletClient, tokenList: ChainSpecificToken[]): ToolBase[] {
@@ -20,7 +20,7 @@ export function getTools(walletClient: EVMWalletClient, tokenList: ChainSpecific
             {
                 name: `get_${token.symbol}_balance`,
                 description: `This {{tool}} gets the number of NFTs owned for ${token.symbol}`,
-                parameters: getBalanceParametersSchema,
+                inputSchema: getBalanceParametersSchema,
             },
             (parameters: z.infer<typeof getBalanceParametersSchema>) => balanceOf(walletClient, token, parameters),
         );
@@ -29,7 +29,7 @@ export function getTools(walletClient: EVMWalletClient, tokenList: ChainSpecific
             {
                 name: `transfer_${token.symbol}`,
                 description: `This {{tool}} transfers a ${token.symbol} NFT to the specified address`,
-                parameters: transferParametersSchema,
+                inputSchema: transferParametersSchema,
             },
             (parameters: z.infer<typeof transferParametersSchema>) => transfer(walletClient, token, parameters),
         );
@@ -38,7 +38,7 @@ export function getTools(walletClient: EVMWalletClient, tokenList: ChainSpecific
             {
                 name: `get_${token.symbol}_total_supply`,
                 description: `This {{tool}} gets the total supply of ${token.symbol} NFTs`,
-                parameters: totalSupplyParametersSchema,
+                inputSchema: totalSupplyParametersSchema,
             },
             (parameters: z.infer<typeof totalSupplyParametersSchema>) => totalSupply(walletClient, token),
         );
@@ -47,7 +47,7 @@ export function getTools(walletClient: EVMWalletClient, tokenList: ChainSpecific
             {
                 name: `approve_${token.symbol}`,
                 description: `This {{tool}} approves an address to transfer a specific ${token.symbol} NFT`,
-                parameters: approveParametersSchema,
+                inputSchema: approveParametersSchema,
             },
             (parameters: z.infer<typeof approveParametersSchema>) => approve(walletClient, token, parameters),
         );
@@ -56,7 +56,7 @@ export function getTools(walletClient: EVMWalletClient, tokenList: ChainSpecific
             {
                 name: `transfer_${token.symbol}_from`,
                 description: `This {{tool}} transfers a ${token.symbol} NFT from one address to another`,
-                parameters: transferFromParametersSchema,
+                inputSchema: transferFromParametersSchema,
             },
             (parameters: z.infer<typeof transferFromParametersSchema>) => transferFrom(walletClient, token, parameters),
         );

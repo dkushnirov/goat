@@ -14,7 +14,7 @@ export class LLMCompletionParameters extends createToolParameters(
         modelCid: z.string().describe("CID of the LLM model to use"),
         inferenceMode: z.number().describe("Inference mode to use (0 for VANILLA, 1 for TEE)"),
         prompt: z.string().describe("Text prompt for the LLM"),
-        maxTokens: z.number().default(100).describe("Maximum number of tokens to generate"),
+        maxOutputTokens: z.number().default(100).describe("Maximum number of tokens to generate"),
         stopSequence: z.array(z.string()).default([]).describe("Sequences that will stop generation if encountered"),
         temperature: z.number().default(0).describe("Temperature for sampling (0.0 to 1.0)"),
     }),
@@ -35,7 +35,7 @@ export class LLMChatParameters extends createToolParameters(
                 }),
             )
             .describe("Array of conversation messages"),
-        maxTokens: z.number().default(100).describe("Maximum number of tokens to generate"),
+        maxOutputTokens: z.number().default(100).describe("Maximum number of tokens to generate"),
         stopSequence: z.array(z.string()).default([]).describe("Sequences that will stop generation if encountered"),
         temperature: z.number().default(0).describe("Temperature for sampling (0.0 to 1.0)"),
         tools: z.array(z.any()).default([]).describe("Tools available to the model"),

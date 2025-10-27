@@ -42,7 +42,7 @@ export class SendXrdPlugin extends PluginBase<RadixWalletClient> {
             {
                 name: "send_xrd",
                 description: "Send xrd to an address.",
-                parameters: sendXRDParametersSchema,
+                inputSchema: sendXRDParametersSchema,
             },
             // Implement the method
             (parameters: z.infer<typeof sendXRDParametersSchema>) => sendXRDMethod(walletClient, parameters),

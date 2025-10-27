@@ -21,7 +21,7 @@ export class SendFuelETHPlugin extends PluginBase<FuelWalletClient> {
             {
                 name: "send_fuel_ETH",
                 description: "Send ETH to a Fuel address",
-                parameters: sendFuelETHParametersSchema,
+                inputSchema: sendFuelETHParametersSchema,
             },
             (parameters: z.infer<typeof sendFuelETHParametersSchema>) => sendFuelETHMethod(walletClient, parameters),
         );

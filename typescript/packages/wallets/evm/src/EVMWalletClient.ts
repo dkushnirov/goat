@@ -355,7 +355,7 @@ export abstract class EVMWalletClient extends WalletClientBase {
                 {
                     name: "get_balance",
                     description: "Get the balance of the wallet for native currency or a specific ERC20 token.",
-                    parameters: getBalanceParametersSchema,
+                    inputSchema: getBalanceParametersSchema,
                 },
                 (params) => this.balanceOf(params.address, params.tokenAddress),
             ),
@@ -365,7 +365,7 @@ export abstract class EVMWalletClient extends WalletClientBase {
                     name: "get_token_info_by_ticker",
                     description:
                         "Get information about a configured token (like contract address and decimals) by its ticker symbol.",
-                    parameters: getTokenInfoByTickerParametersSchema,
+                    inputSchema: getTokenInfoByTickerParametersSchema,
                 },
                 (params) => this.getTokenInfoByTicker(params.ticker),
             ),
@@ -374,7 +374,7 @@ export abstract class EVMWalletClient extends WalletClientBase {
                 {
                     name: "convert_to_base_units",
                     description: "Convert a token amount from human-readable units to its smallest unit (e.g., wei).",
-                    parameters: convertToBaseUnitsParametersSchema,
+                    inputSchema: convertToBaseUnitsParametersSchema,
                 },
                 (params) => this.convertToBaseUnits(params),
             ),
@@ -383,7 +383,7 @@ export abstract class EVMWalletClient extends WalletClientBase {
                 {
                     name: "convert_from_base_units",
                     description: "Convert a token amount from its smallest unit (e.g., wei) to human-readable units.",
-                    parameters: convertFromBaseUnitsParametersSchema,
+                    inputSchema: convertFromBaseUnitsParametersSchema,
                 },
                 (params) => this.convertFromBaseUnits(params),
             ),
@@ -392,7 +392,7 @@ export abstract class EVMWalletClient extends WalletClientBase {
                 {
                     name: "sign_typed_data_evm",
                     description: "Sign an EIP-712 typed data structure (EVM)",
-                    parameters: signTypedDataParametersSchema,
+                    inputSchema: signTypedDataParametersSchema,
                 },
                 (data: EVMTypedData) => this.signTypedData(data),
             ),
@@ -401,7 +401,7 @@ export abstract class EVMWalletClient extends WalletClientBase {
                 {
                     name: "get_token_allowance_evm",
                     description: "Get the allowance of an ERC20 token for a spender (returns amount in base units)",
-                    parameters: getTokenAllowanceParametersSchema,
+                    inputSchema: getTokenAllowanceParametersSchema,
                 },
                 (params) => this.getTokenAllowance(params),
             ),
@@ -416,7 +416,7 @@ export abstract class EVMWalletClient extends WalletClientBase {
                     {
                         name: "send_token",
                         description: "Send native currency or an ERC20 token to a recipient, in base units.",
-                        parameters: sendTokenParametersSchema,
+                        inputSchema: sendTokenParametersSchema,
                     },
                     (params) => {
                         // Double check, though the tool shouldn't be registered if false
@@ -431,7 +431,7 @@ export abstract class EVMWalletClient extends WalletClientBase {
                     {
                         name: "approve_token_evm",
                         description: "Approve an amount (specified in base units) of an ERC20 token for a spender",
-                        parameters: approveParametersSchema,
+                        inputSchema: approveParametersSchema,
                     },
                     (params) => {
                         // Double check
@@ -446,7 +446,7 @@ export abstract class EVMWalletClient extends WalletClientBase {
                     {
                         name: "revoke_token_approval_evm",
                         description: "Revoke approval for an ERC20 token from a spender (sets allowance to 0)",
-                        parameters: revokeApprovalParametersSchema,
+                        inputSchema: revokeApprovalParametersSchema,
                     },
                     (params) => {
                         // Double check

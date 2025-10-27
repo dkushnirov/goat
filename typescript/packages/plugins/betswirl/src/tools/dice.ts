@@ -20,7 +20,7 @@ export function createDiceTool(walletClient: EVMWalletClient, theGraphKey?: stri
             name: "betswirl_dice",
             description:
                 "Play the BetSwirl Dice. The player is betting that the rolled number will be above this chosen number. The user input also contains the bet amount (in ether unit), and the token symbol.",
-            parameters: z.object({
+            inputSchema: z.object({
                 number: z
                     .number()
                     .gte(MIN_SELECTABLE_DICE_NUMBER)

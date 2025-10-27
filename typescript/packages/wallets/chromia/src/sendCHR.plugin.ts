@@ -17,7 +17,7 @@ export class SendCHRPlugin extends PluginBase<ChromiaWalletClient> {
             {
                 name: "send_CHR",
                 description: "Send a Chromia asset to an address",
-                parameters: sendCHRParametersSchema,
+                inputSchema: sendCHRParametersSchema,
             },
             (parameters: z.infer<typeof sendCHRParametersSchema>) => sendCHRMethod(walletClient, parameters),
         );

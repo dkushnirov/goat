@@ -1,6 +1,6 @@
 import { type Crossmint, CrossmintApiClient, createCrossmint, isEVMBlockchain } from "@crossmint/common-sdk-base";
 import { type Chain, PluginBase, createTool } from "@goat-sdk/core";
-import type { z } from "zod";
+import { z } from "zod";
 
 import { EVMWalletClient } from "@goat-sdk/wallet-evm";
 import { SolanaWalletClient } from "@goat-sdk/wallet-solana";
@@ -46,7 +46,7 @@ export class CrossmintHeadlessCheckoutPlugin extends PluginBase {
                 {
                     name: "buy_token",
                     description: "Buy a token such as an NFT, SFT or item tokenized by them, listed on any blockchain",
-                    parameters: getCreateAndPayOrderParameters(this.callDataSchema),
+                    inputSchema: getCreateAndPayOrderParameters(this.callDataSchema),
                 },
                 async (params) => {
                     const res = await this.crossmintApiClient.post("/api/2022-06-09/orders", {

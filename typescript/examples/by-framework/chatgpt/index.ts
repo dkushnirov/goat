@@ -11,7 +11,7 @@ import swaggerUi from "swagger-ui-express";
 import { zodToJsonSchema } from "zod-to-json-schema";
 
 import type { JSONSchemaType } from "ajv";
-import type { z } from "zod";
+import { z } from "zod";
 require("dotenv").config();
 
 // 1. Create a wallet client
@@ -42,7 +42,7 @@ async function createRESTServer() {
     ).map((tool) => ({
         name: tool.name,
         description: tool.description,
-        parameters: zodToJsonSchema(tool.parameters, {
+        inputSchema: zodToJsonSchema(tool.parameters, {
             target: "jsonSchema7",
         }) as JSONSchemaType<z.output<typeof tool.parameters>>,
         function: tool.execute,
@@ -130,7 +130,7 @@ async function createRESTServer() {
         const toolList = tools.map((tool) => ({
             name: tool.name,
             description: tool.description,
-            parameters: tool.parameters,
+            inputSchema: tool.parameters,
             endpoint: `/tools/${tool.name}`,
         }));
         res.json(toolList);

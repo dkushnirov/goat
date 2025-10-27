@@ -4,7 +4,7 @@ import { createConnection, createInMemoryEvmKeyStore, createKeyStoreInteractor }
 import { getOnChainTools } from "@goat-sdk/adapter-vercel-ai";
 import { sendCHR } from "@goat-sdk/wallet-chromia";
 import { CHROMIA_CONFIG, chromia } from "@goat-sdk/wallet-chromia";
-import { generateText } from "ai";
+import { generateText, stepCountIs } from "ai";
 import chalk from "chalk";
 import { type KeyPair, createClient } from "postchain-client";
 import { z } from "zod";
@@ -56,7 +56,7 @@ async function chat(tools: object) {
         getLiveTokenPrice: {
             name: "getLiveTokenPrice",
             description: "Gets the current CHR token price",
-            parameters: z.object({}),
+            inputSchema: z.object({}),
             execute: async () => {
                 const price = await getLiveTokenPrice();
                 return `The current price of CHR is $${formattedPriceData}`;
@@ -68,7 +68,8 @@ async function chat(tools: object) {
         const result = await generateText({
             model: openai("gpt-4o-mini"),
             tools: enhancedTools,
-            maxSteps: 10,
+            stopWhen: stepCountIs(10),
+
             prompt: conversation
                 .map((msg) => `${msg.role === "system" ? "" : `${msg.role}: `}${msg.content}`)
                 .join("\n"),
@@ -121,7 +122,7 @@ async function chat(tools: object) {
         getTransactionLink: {
             name: "getTransactionLink",
             description: "Gets the transaction explorer link",
-            parameters: z.object({
+            inputSchema: z.object({
                 txHash: z.string(),
             }),
             execute: async ({ txHash }: { txHash: string }) => {

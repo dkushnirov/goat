@@ -1,7 +1,7 @@
 import { type GetToolsParams, type ToolBase, type WalletClientBase, getTools } from "@goat-sdk/core";
 
 import { tool } from "@langchain/core/tools";
-import type { z } from "zod";
+import { z } from "zod";
 
 export type GetOnChainToolsParams<TWalletClient extends WalletClientBase> = GetToolsParams<TWalletClient>;
 

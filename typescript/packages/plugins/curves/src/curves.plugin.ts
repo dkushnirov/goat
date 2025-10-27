@@ -55,7 +55,7 @@ export class CurvesPlugin extends PluginBase<EVMWalletClient> {
                 {
                     name: "buy_curves_token",
                     description: "Buy curves tokens for a specific subject",
-                    parameters: z.object({
+                    inputSchema: z.object({
                         subject: addressSchema,
                         amount: amountSchema.optional().default(1),
                     }),
@@ -102,7 +102,7 @@ export class CurvesPlugin extends PluginBase<EVMWalletClient> {
                 {
                     name: "get_buy_curves_token",
                     description: "Get curves token buy price for a specific subject",
-                    parameters: z.object({
+                    inputSchema: z.object({
                         subject: addressSchema,
                         amount: amountSchema.optional().default(1),
                         unit: z.enum(["wei", "gwei", "eth"]).optional().default("eth"),
@@ -137,7 +137,7 @@ export class CurvesPlugin extends PluginBase<EVMWalletClient> {
                 {
                     name: "sell_curves_token",
                     description: "Sell curves tokens for a specific subject",
-                    parameters: z.object({
+                    inputSchema: z.object({
                         subject: addressSchema,
                         amount: amountSchema.optional().default(1),
                     }),
@@ -174,7 +174,7 @@ export class CurvesPlugin extends PluginBase<EVMWalletClient> {
                 {
                     name: "get_sell_curves_token",
                     description: "Get curves token sell price for a specific subject",
-                    parameters: z.object({
+                    inputSchema: z.object({
                         subject: addressSchema,
                         amount: amountSchema.optional().default(1),
                         unit: z.enum(["wei", "gwei", "eth"]).optional().default("eth"),
@@ -209,7 +209,7 @@ export class CurvesPlugin extends PluginBase<EVMWalletClient> {
                 {
                     name: "get_curves_erc20",
                     description: "Get Curves minted ERC20 token information for a subject",
-                    parameters: z.object({
+                    inputSchema: z.object({
                         subject: addressSchema.optional(),
                     }),
                 },
@@ -246,7 +246,7 @@ export class CurvesPlugin extends PluginBase<EVMWalletClient> {
                 {
                     name: "get_curves_balance",
                     description: "Get curves token balance for a subject",
-                    parameters: z.object({
+                    inputSchema: z.object({
                         subject: addressSchema,
                     }),
                 },
@@ -277,7 +277,7 @@ export class CurvesPlugin extends PluginBase<EVMWalletClient> {
                 {
                     name: "withdraw_curves",
                     description: "Withdraw curves tokens to ERC20 tokens",
-                    parameters: z.object({
+                    inputSchema: z.object({
                         subject: addressSchema,
                         amount: amountSchema.optional().default(1),
                     }),
@@ -314,7 +314,7 @@ export class CurvesPlugin extends PluginBase<EVMWalletClient> {
                 {
                     name: "deposit_curves",
                     description: "Deposit ERC20 tokens to curves tokens",
-                    parameters: z.object({
+                    inputSchema: z.object({
                         subject: addressSchema,
                         amount: createTokenAmountSchema().optional().default("1"),
                     }),
@@ -353,7 +353,7 @@ export class CurvesPlugin extends PluginBase<EVMWalletClient> {
                 {
                     name: "mint_curves_erc20",
                     description: "Set name and symbol for your ERC20 token and mint it",
-                    parameters: erc20Schema,
+                    inputSchema: erc20Schema,
                 },
                 async (parameters) => {
                     try {

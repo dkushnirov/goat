@@ -18,7 +18,7 @@ export class SendAPTPlugin extends PluginBase<AptosWalletClient> {
             {
                 name: "send_APT",
                 description: "Send APT to an address.",
-                parameters: sendAPTParametersSchema,
+                inputSchema: sendAPTParametersSchema,
             },
             (parameters: z.infer<typeof sendAPTParametersSchema>) => sendAPTMethod(walletClient, parameters),
         );

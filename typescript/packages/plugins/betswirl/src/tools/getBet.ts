@@ -10,7 +10,7 @@ export function createGetBetTool(walletClient: EVMWalletClient, theGraphKey?: st
         {
             name: "betswirl_getBet",
             description: "Get a bet from its hash.",
-            parameters: z.object({
+            inputSchema: z.object({
                 hash: z.string().describe("The bet hash"),
             }),
         },

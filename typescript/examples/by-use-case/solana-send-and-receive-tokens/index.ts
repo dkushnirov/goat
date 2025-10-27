@@ -1,7 +1,7 @@
 import readline from "node:readline";
 
 import { openai } from "@ai-sdk/openai";
-import { generateText } from "ai";
+import { generateText, stepCountIs } from "ai";
 
 import { getOnChainTools } from "@goat-sdk/adapter-vercel-ai";
 import { solana } from "@goat-sdk/wallet-solana";
@@ -52,13 +52,15 @@ async function chat() {
             const result = await generateText({
                 model: openai("gpt-4o-mini"),
                 tools: tools,
-                maxSteps: 10, // Maximum number of tool invocations per request
+                stopWhen: stepCountIs(10),
+
                 prompt: `You are a based crypto degen assistant. You're knowledgeable about DeFi, NFTs, and trading. You use crypto slang naturally and stay up to date with Solana ecosystem. You help users with their trades and provide market insights. Keep responses concise and use emojis occasionally.
 
 Previous conversation:
 ${conversationHistory.map((m) => `${m.role}: ${m.content}`).join("\n")}
 
 Current request: ${prompt}`,
+
                 onStepFinish: (event) => {
                     console.log("Tool execution:", event.toolResults);
                 },

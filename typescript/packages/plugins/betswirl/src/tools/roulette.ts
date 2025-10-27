@@ -20,7 +20,7 @@ export function createRouletteTool(walletClient: EVMWalletClient, theGraphKey?: 
             name: "betswirl_roulette",
             description:
                 "Play the BetSwirl Roulette. The player is betting that the rolled number will be one of the chosen numbers. The user input also contains the bet amount (in ether unit), and the token symbol.",
-            parameters: z.object({
+            inputSchema: z.object({
                 numbers: z
                     .number()
                     .gte(MIN_SELECTABLE_ROULETTE_NUMBER)

@@ -16,7 +16,7 @@ export class GetAddressPlugin extends PluginBase<WalletClientBase> {
                 {
                     name: "get_safe_address",
                     description: "Get the address of the agent's Safe",
-                    parameters: z.NEVER,
+                    inputSchema: z.NEVER,
                 },
                 () => {
                     // Return just the address without additional formatting

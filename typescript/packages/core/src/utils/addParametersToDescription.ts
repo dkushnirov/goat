@@ -1,4 +1,4 @@
-import type { z } from "zod";
+import { z } from "zod";
 
 export function addParametersToDescription(description: string, schema: z.ZodTypeAny): string {
     let paramLines: string[] = [];

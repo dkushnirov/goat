@@ -6,7 +6,7 @@ import {
     getTools,
 } from "@goat-sdk/core";
 
-import type { z } from "zod";
+import { z } from "zod";
 
 export type GetOnChainToolsParams<TWalletClient extends WalletClientBase> = {
     options?: {

@@ -14,7 +14,7 @@ export function createCoinTossTool(walletClient: EVMWalletClient, theGraphKey?: 
             name: "betswirl_coinToss",
             description:
                 "Flip a coin on BetSwirl. The player is betting that the rolled face will be the one chosen. The user input also contains the bet amount (in ether unit), and the token symbol.",
-            parameters: z.object({
+            inputSchema: z.object({
                 face: z.nativeEnum(COINTOSS_FACE).describe("The face of the coin"),
                 ...casinoBetParams,
                 ...getMaxBetCountParam(CASINO_GAME_TYPE.COINTOSS),

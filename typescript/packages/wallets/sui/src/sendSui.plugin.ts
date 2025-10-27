@@ -30,7 +30,7 @@ export class SendSUIPlugin extends PluginBase<SuiWalletClient> {
             {
                 name: "send_sui",
                 description: "Send SUI to an address.",
-                parameters: sendSUIParametersSchema,
+                inputSchema: sendSUIParametersSchema,
             },
             // Implement the method
             (parameters: z.infer<typeof sendSUIParametersSchema>) => sendSUIMethod(walletClient, parameters),

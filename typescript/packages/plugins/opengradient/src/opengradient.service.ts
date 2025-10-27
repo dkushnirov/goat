@@ -46,7 +46,7 @@ export class OpengradientService {
             parameters.modelCid,
             parameters.inferenceMode,
             parameters.prompt,
-            parameters.maxTokens,
+            parameters.maxOutputTokens,
             parameters.stopSequence,
             parameters.temperature,
         );
@@ -67,7 +67,7 @@ export class OpengradientService {
             parameters.modelCid,
             parameters.inferenceMode,
             parameters.messages,
-            parameters.maxTokens,
+            parameters.maxOutputTokens,
             parameters.stopSequence,
             parameters.temperature,
             parameters.tools,

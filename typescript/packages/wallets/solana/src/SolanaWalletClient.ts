@@ -326,7 +326,7 @@ export abstract class SolanaWalletClient extends WalletClientBase {
                     name: "get_token_info_by_symbol",
                     description:
                         "Get information about a configured token (like mint address and decimals) by its symbol.",
-                    parameters: getTokenInfoBySymbolParametersSchema,
+                    inputSchema: getTokenInfoBySymbolParametersSchema,
                 },
                 (params) => this.getTokenInfoBySymbol(params.symbol),
             ),
@@ -335,7 +335,7 @@ export abstract class SolanaWalletClient extends WalletClientBase {
                     name: "convert_to_base_units",
                     description:
                         "Convert a token amount from human-readable units to its smallest unit (e.g., lamports).",
-                    parameters: convertToBaseUnitsParametersSchema,
+                    inputSchema: convertToBaseUnitsParametersSchema,
                 },
                 (params) => this.convertToBaseUnits(params),
             ),
@@ -344,7 +344,7 @@ export abstract class SolanaWalletClient extends WalletClientBase {
                     name: "convert_from_base_units",
                     description:
                         "Convert a token amount from its smallest unit (e.g., lamports) to human-readable units.",
-                    parameters: convertFromBaseUnitsParametersSchema,
+                    inputSchema: convertFromBaseUnitsParametersSchema,
                 },
                 (params) => this.convertFromBaseUnits(params),
             ),
@@ -358,7 +358,7 @@ export abstract class SolanaWalletClient extends WalletClientBase {
                     {
                         name: "send_token",
                         description: "Send SOL or an SPL token to a recipient, in base units.",
-                        parameters: sendTokenParametersSchema,
+                        inputSchema: sendTokenParametersSchema,
                     },
                     (params) => {
                         // Double check

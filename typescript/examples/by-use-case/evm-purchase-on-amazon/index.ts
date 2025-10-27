@@ -1,8 +1,8 @@
 import readline from "node:readline";
 
 import { openai } from "@ai-sdk/openai";
-import { generateText } from "ai";
-import { CoreMessage } from "ai";
+import { generateText, stepCountIs } from "ai";
+import { ModelMessage } from "ai";
 
 import { http, createWalletClient } from "viem";
 import { privateKeyToAccount } from "viem/accounts";
@@ -60,7 +60,7 @@ Once the order is executed via the buy_token, consider the purchase complete, an
 Don't ask to confirm payment to finalize orders.`;
 
     // Create an array to store conversation history for memory
-    const messages: CoreMessage[] = [];
+    const messages: ModelMessage[] = [];
 
     // 3. Create a readline interface to interact with the agent
     const rl = readline.createInterface({
@@ -91,9 +91,13 @@ Don't ask to confirm payment to finalize orders.`;
             const result = await generateText({
                 model: openai("gpt-4o-mini"),
                 system: systemPrompt,
-                messages: messages, // Pass the conversation history
+
+                // Pass the conversation history
+                messages: messages,
+
                 tools: tools,
-                maxSteps: 10, // Maximum number of tool invocations per request
+                stopWhen: stepCountIs(10),
+
                 onStepFinish: (event) => {
                     console.log(event.toolResults);
                 },

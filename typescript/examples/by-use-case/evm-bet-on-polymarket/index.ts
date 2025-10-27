@@ -1,7 +1,7 @@
 import * as readline from "node:readline/promises";
 
 import { openai } from "@ai-sdk/openai";
-import { type CoreMessage, streamText } from "ai";
+import { type ModelMessage, stepCountIs, streamText } from "ai";
 
 import { http } from "viem";
 import { createWalletClient } from "viem";
@@ -39,7 +39,7 @@ async function main() {
     });
 
     // 3. Create a readline interface to interact with the agent
-    const messages: CoreMessage[] = [];
+    const messages: ModelMessage[] = [];
 
     const terminal = readline.createInterface({
         input: process.stdin,
@@ -55,7 +55,7 @@ async function main() {
                 model: openai("gpt-4o-mini"),
                 messages,
                 tools: tools,
-                maxSteps: 5, // Maximum number of tool invocations per request
+                stopWhen: stepCountIs(5),
             });
 
             let fullResponse = "";

@@ -1,4 +1,4 @@
-import type { z } from "zod";
+import { z } from "zod";
 import { WalletClientBase } from "../classes";
 import { snakeCase } from "../utils/snakeCase";
 
@@ -63,7 +63,7 @@ export function Tool(params: ToolDecoratorParams) {
             target: descriptor.value,
             name: params.name ?? snakeCase(propertyKey),
             description: params.description,
-            parameters: parameters,
+            inputSchema: parameters,
             ...(walletClient ? { walletClient } : {}),
         });
 
