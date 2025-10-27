@@ -21,7 +21,7 @@ export type ToolDecoratorParams = {
 export type StoredToolMetadata = {
     name: string;
     description: string;
-    parameters: {
+    inputSchema: {
         index: number;
         schema: z.ZodSchema;
     };
@@ -54,7 +54,7 @@ export const toolMetadataKey = Symbol("goat:tool");
 export function Tool(params: ToolDecoratorParams) {
     // biome-ignore lint/complexity/noBannedTypes: Object is the correct type for a class method
     return (target: Object, propertyKey: string, descriptor: PropertyDescriptor) => {
-        const { parameters, walletClient } = validateMethodParameters(target, propertyKey);
+        const { inputSchema, walletClient } = validateMethodParameters(target, propertyKey);
 
         const existingTools: StoredToolMetadataMap =
             Reflect.getMetadata(toolMetadataKey, target.constructor) || new Map();
@@ -63,7 +63,7 @@ export function Tool(params: ToolDecoratorParams) {
             target: descriptor.value,
             name: params.name ?? snakeCase(propertyKey),
             description: params.description,
-            inputSchema: parameters,
+            inputSchema: inputSchema,
             ...(walletClient ? { walletClient } : {}),
         });
 
@@ -77,7 +77,7 @@ function validateMethodParameters(
     target: Object,
     propertyKey: string,
 ): {
-    parameters: {
+    inputSchema: {
         index: number;
         schema: z.ZodSchema;
     };
@@ -112,7 +112,7 @@ function validateMethodParameters(
     const walletClientParameter = methodParameters.find(isWalletClientParameter);
 
     return {
-        parameters: {
+        inputSchema: {
             index: methodParameters.indexOf(parametersParameter) as number,
             schema: parametersParameter.prototype.constructor.schema,
         },

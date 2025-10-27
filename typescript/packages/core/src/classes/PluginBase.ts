@@ -58,14 +58,14 @@ export abstract class PluginBase<TWalletClient extends WalletClientBase = Wallet
                         {
                             name: tool.name,
                             description: tool.description,
-                            inputSchema: tool.parameters.schema,
+                            inputSchema: tool.inputSchema.schema,
                         },
                         (params) => {
                             const args = [];
                             if (tool.walletClient) {
                                 args[tool.walletClient.index] = walletClient;
                             }
-                            args[tool.parameters.index] = params;
+                            args[tool.inputSchema.index] = params;
 
                             return tool.target.apply(toolProvider, args);
                         },

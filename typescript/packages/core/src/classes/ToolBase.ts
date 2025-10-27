@@ -10,7 +10,7 @@ export type ToolConfig<TParameters extends z.ZodSchema = z.ZodSchema> = {
     /** A description of what the tool does */
     description: string;
     /** The Zod schema defining the tool's parameters */
-    parameters: TParameters;
+    inputSchema: TParameters;
 };
 
 /**
@@ -34,7 +34,7 @@ export abstract class ToolBase<TParameters extends z.ZodSchema = z.ZodSchema, TR
     constructor(config: ToolConfig<TParameters>) {
         this.name = config.name;
         this.description = config.description;
-        this.parameters = config.parameters;
+        this.parameters = config.inputSchema;
     }
 
     /**
