@@ -5,7 +5,7 @@ export class ModelInferenceParameters extends createToolParameters(
     z.object({
         modelCid: z.string().describe("CID of the model to run inference with"),
         inferenceMode: z.number().describe("Inference mode to use (0 for VANILLA, 1 for TEE)"),
-        modelInput: z.record(z.any()).describe("Input to the model in the form of a JSON object"),
+        modelInput: z.record(z.string(), z.any()).describe("Input to the model in the form of a JSON object"),
     }),
 ) {}
 

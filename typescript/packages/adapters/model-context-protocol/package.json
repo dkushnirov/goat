@@ -13,8 +13,7 @@
     "types": "./dist/index.d.ts",
     "dependencies": {
         "@goat-sdk/core": "workspace:*",
-        "@modelcontextprotocol/sdk": "catalog:",
-        "zod-to-json-schema": "catalog:"
+        "@modelcontextprotocol/sdk": "catalog:"
     },
     "peerDependencies": {
         "@goat-sdk/core": "workspace:*",

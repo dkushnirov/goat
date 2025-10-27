@@ -2,13 +2,12 @@ import { http, createWalletClient } from "viem";
 import { privateKeyToAccount } from "viem/accounts";
 import { base } from "viem/chains";
 
-import { getTools } from "@goat-sdk/core";
+import { getTools, zodToJsonSchemaSimple } from "@goat-sdk/core";
 
 import { crossmintHeadlessCheckout } from "@goat-sdk/plugin-crossmint-headless-checkout";
 import { viem } from "@goat-sdk/wallet-viem";
 import express from "express";
 import swaggerUi from "swagger-ui-express";
-import { zodToJsonSchema } from "zod-to-json-schema";
 
 import type { JSONSchemaType } from "ajv";
 import { z } from "zod";
@@ -42,9 +41,8 @@ async function createRESTServer() {
     ).map((tool) => ({
         name: tool.name,
         description: tool.description,
-        inputSchema: zodToJsonSchema(tool.parameters, {
-            target: "jsonSchema7",
-        }) as JSONSchemaType<z.output<typeof tool.parameters>>,
+        parameters: tool.parameters,
+        inputSchema: zodToJsonSchemaSimple(tool.parameters) as JSONSchemaType<z.output<typeof tool.parameters>>,
         function: tool.execute,
     }));
 
@@ -86,11 +84,7 @@ async function createRESTServer() {
                     required: true,
                     content: {
                         "application/json": {
-                            schema: {
-                                type: tool.parameters.type,
-                                properties: tool.parameters.properties,
-                                required: tool.parameters.required ?? [],
-                            },
+                            schema: tool.inputSchema,
                         },
                     },
                 },
@@ -130,7 +124,7 @@ async function createRESTServer() {
         const toolList = tools.map((tool) => ({
             name: tool.name,
             description: tool.description,
-            inputSchema: tool.parameters,
+            inputSchema: tool.inputSchema,
             endpoint: `/tools/${tool.name}`,
         }));
         res.json(toolList);

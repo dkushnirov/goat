@@ -102,7 +102,8 @@ async function generateParameters(runtime: IAgentRuntime, context: string, tool:
         runtime,
         context,
         modelClass: ModelClass.LARGE,
-        schema: tool.parameters,
+        // biome-ignore lint/suspicious/noExplicitAny: Eliza expects older Zod type system
+        schema: tool.parameters as any,
     });
 
     return object;

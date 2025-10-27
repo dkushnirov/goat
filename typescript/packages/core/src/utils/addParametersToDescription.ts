@@ -3,8 +3,9 @@ import { z } from "zod";
 export function addParametersToDescription(description: string, schema: z.ZodTypeAny): string {
     let paramLines: string[] = [];
 
-    if (schema._def?.typeName === "ZodObject") {
-        const shape = schema._def.shape();
+    // Check if schema is a ZodObject by using instanceof instead of internal _def
+    if (schema instanceof z.ZodObject) {
+        const shape = schema.shape;
         if (shape) {
             paramLines = Object.entries<z.ZodTypeAny>(shape).map(([key, value]) => {
                 const isOptional = value.isOptional();
@@ -19,22 +20,24 @@ export function addParametersToDescription(description: string, schema: z.ZodTyp
 }
 
 function getTypeString(schema: z.ZodTypeAny): string {
-    const typeName = schema._def?.typeName;
-
-    switch (typeName) {
-        case "ZodOptional":
-            return getTypeString((schema as z.ZodOptional<z.ZodTypeAny>).unwrap());
-        case "ZodString":
-            return "string";
-        case "ZodNumber":
-            return "number";
-        case "ZodBoolean":
-            return "boolean";
-        case "ZodArray":
-            return "array";
-        case "ZodObject":
-            return "object";
-        default:
-            return "unknown";
+    // Use instanceof checks instead of _def.typeName for Zod v4 compatibility
+    if (schema instanceof z.ZodOptional) {
+        return getTypeString(schema.unwrap() as z.ZodTypeAny);
     }
+    if (schema instanceof z.ZodString) {
+        return "string";
+    }
+    if (schema instanceof z.ZodNumber) {
+        return "number";
+    }
+    if (schema instanceof z.ZodBoolean) {
+        return "boolean";
+    }
+    if (schema instanceof z.ZodArray) {
+        return "array";
+    }
+    if (schema instanceof z.ZodObject) {
+        return "object";
+    }
+    return "unknown";
 }

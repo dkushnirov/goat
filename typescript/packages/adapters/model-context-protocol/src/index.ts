@@ -1,5 +1,10 @@
-import { type GetToolsParams, type ToolBase, type WalletClientBase, getTools } from "@goat-sdk/core";
-import { zodToJsonSchema } from "zod-to-json-schema";
+import {
+    type GetToolsParams,
+    type ToolBase,
+    type WalletClientBase,
+    getTools,
+    zodToJsonSchemaSimple,
+} from "@goat-sdk/core";
 
 export type GetOnChainToolsParams<TWalletClient extends WalletClientBase> = GetToolsParams<TWalletClient>;
 
@@ -19,7 +24,7 @@ export async function getOnChainTools<TWalletClient extends WalletClientBase>({
                     name: tool.name,
                     description: tool.description,
                     // biome-ignore lint/suspicious/noExplicitAny: need to infer the parameters type
-                    inputSchema: zodToJsonSchema(tool.parameters as any),
+                    inputSchema: zodToJsonSchemaSimple(tool.parameters as any),
                 };
             });
         },

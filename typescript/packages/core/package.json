@@ -12,13 +12,14 @@
     "module": "./dist/index.mjs",
     "types": "./dist/index.d.ts",
     "dependencies": {
+        "@finom/zod-to-json-schema": "3.24.11",
         "reflect-metadata": "0.2.2"
     },
     "devDependencies": {
         "zod": "catalog:"
     },
     "peerDependencies": {
-        "zod": "^3.0.0"
+        "zod": "catalog:"
     },
     "homepage": "https://ohmygoat.dev",
     "repository": {

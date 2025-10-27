@@ -13,25 +13,27 @@ export const GlobalAddressConfigSchema = z.object({
         .transform((val) => val as `0x${string}`)
         .describe("The owner address of the global account")
         .optional(),
-    destinationChain: SupportedChains.transform((val) => {
-        switch (val) {
-            case "base":
-                return base;
-            case "arbitrum":
-                return arbitrum;
-            case "mainnet":
-                return mainnet;
-            case "optimism":
-                return optimism;
-            case "scroll":
-                return scroll;
-            case "mode":
-                return mode;
-        }
-    })
-        .describe("The chain where tokens will be bridged to (e.g., optimism, base, arbitrum)")
+    destinationChain: SupportedChains.describe(
+        "The chain where tokens will be bridged to (e.g., optimism, base, arbitrum)",
+    )
         .default("optimism")
-        .optional(),
+        .optional()
+        .transform((val) => {
+            switch (val) {
+                case "base":
+                    return base;
+                case "arbitrum":
+                    return arbitrum;
+                case "mainnet":
+                    return mainnet;
+                case "optimism":
+                    return optimism;
+                case "scroll":
+                    return scroll;
+                case "mode":
+                    return mode;
+            }
+        }),
     slippage: z
         .number()
         .min(0)

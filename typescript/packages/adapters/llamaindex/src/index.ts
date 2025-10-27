@@ -1,9 +1,7 @@
-import { type GetToolsParams, ToolBase, type WalletClientBase, getTools } from "@goat-sdk/core";
+import { type GetToolsParams, ToolBase, type WalletClientBase, getTools, zodToJsonSchemaSimple } from "@goat-sdk/core";
 
-import type { JSONSchemaType } from "ajv";
 import { FunctionTool } from "llamaindex";
 import { z } from "zod";
-import { zodToJsonSchema } from "zod-to-json-schema";
 
 export type GetOnChainToolsParams<TWalletClient extends WalletClientBase> = GetToolsParams<TWalletClient>;
 
@@ -22,9 +20,7 @@ export async function getOnChainTools<TWalletClient extends WalletClientBase>({
                 {
                     name: t.name,
                     description: t.description,
-                    parameters: zodToJsonSchema(t.parameters, {
-                        target: "jsonSchema7",
-                    }) as JSONSchemaType<z.output<typeof t.parameters>>,
+                    parameters: zodToJsonSchemaSimple(t.parameters),
                 },
             ),
     );

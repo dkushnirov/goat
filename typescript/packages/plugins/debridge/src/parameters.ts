@@ -106,7 +106,16 @@ export class getBridgeQuoteParametersSchema extends createToolParameters(
 
         /** Amount of tokens to bridge in base units (e.g., wei for ETH) */
         srcChainTokenInAmount: z
-            .union([z.literal("auto"), z.string().pipe(z.coerce.number().positive().int().transform(String))])
+            .union([
+                z.literal("auto"),
+                z.string().transform((val) => {
+                    const num = Number(val);
+                    if (Number.isNaN(num) || num <= 0 || !Number.isInteger(num)) {
+                        throw new Error("Amount must be a positive integer");
+                    }
+                    return String(num);
+                }),
+            ])
             .describe("Amount must be 'auto' or a positive integer in token decimals"),
 
         /** Chain ID of the destination blockchain */
@@ -122,7 +131,13 @@ export class getBridgeQuoteParametersSchema extends createToolParameters(
         /** Slippage percentage for the quote */
         slippage: z
             .string()
-            .pipe(z.coerce.number().min(0).max(100).transform(String))
+            .transform((val) => {
+                const num = Number(val);
+                if (Number.isNaN(num) || num < 0 || num > 100) {
+                    throw new Error("Slippage must be a number between 0 and 100");
+                }
+                return String(num);
+            })
             .optional()
             .describe("Slippage must be a valid percentage between 0 and 100"),
 
@@ -175,7 +190,13 @@ export class createBridgeOrderParametersSchema extends createToolParameters(
         /** Amount of tokens to bridge */
         srcChainTokenInAmount: z
             .string()
-            .pipe(z.coerce.number().positive().int().transform(String))
+            .transform((val) => {
+                const num = Number(val);
+                if (Number.isNaN(num) || num <= 0 || !Number.isInteger(num)) {
+                    throw new Error("Amount must be a positive integer");
+                }
+                return String(num);
+            })
             .describe("Amount of input tokens in base units (e.g., wei for ETH, 10^6 for USDT)"),
 
         /** Chain ID of the destination blockchain */
@@ -296,7 +317,13 @@ export class executeBridgeTransactionParametersSchema extends createToolParamete
                 /** Transaction value in base units */
                 value: z
                     .string()
-                    .pipe(z.coerce.number().nonnegative().int().transform(String))
+                    .transform((val) => {
+                        const num = Number(val);
+                        if (Number.isNaN(num) || num < 0 || !Number.isInteger(num)) {
+                            throw new Error("Value must be a non-negative integer");
+                        }
+                        return String(num);
+                    })
                     .optional()
                     .describe("Value must be a non-negative integer in wei"),
             })
